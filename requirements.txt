@@ -1,0 +1,10 @@
+fastapi==0.141.1
+uvicorn==0.40.0
+scikit-learn==1.7.2
+pandas==2.3.2
+numpy==2.2.6
+joblib==1.5.2
+pyarrow==23.0.1
+# tests
+pytest==9.1.1
+httpx==0.28.1

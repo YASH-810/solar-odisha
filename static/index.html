@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rooftop solar calculator for Odisha</title>
+<style>
+:root{color-scheme:light;--ink:#1d2547;--soft:#59617c;--line:#d8dce6;--wash:#f3f5f9;--blue:#1f5fa8;--orange:#d9622b;--navy:#232e63;--warn:#8a4b00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--blue)}
+header,main,footer{max-width:1180px;margin:auto;padding:0 24px}
+header{padding-top:28px;padding-bottom:20px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.soft{color:var(--soft)} small,.small{font-size:14px}
+.banner{background:#fff3e2;color:var(--warn);padding:10px 24px;text-align:center}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:30px;align-items:start}
+form.house{background:var(--wash);border-radius:8px;padding:20px;position:sticky;top:16px}
+label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+label span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+fieldset{border:0;padding:0;margin:0 0 14px}
+.field{margin-bottom:14px}
+input:not([type=radio],[type=checkbox]),select{width:100%;font:inherit;color:inherit;padding:9px 10px;border:1px solid #9aa2b8;border-radius:5px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.choice{display:flex;gap:16px}.choice label{font-weight:400;display:flex;gap:6px;align-items:center;margin:0}
+button,.button{font:inherit;font-weight:600;background:var(--navy);color:#fff;border:0;border-radius:5px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#33418a}
+:focus-visible{outline:3px solid #f0a24a;outline-offset:2px}
+form.house button{width:100%}
+summary{cursor:pointer;font-weight:600;font-size:15px;margin-bottom:10px}
+.error{color:#a3211f;font-weight:600;margin:10px 0 0}
+section{margin-bottom:38px}
+.answer{border-bottom:3px solid var(--navy);padding-bottom:22px}
+.answer h2{font-size:30px;line-height:1.2;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:18px 0 0}
+.facts dt{font-size:14px;color:var(--soft)}.facts dd{margin:0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.facts dd small{display:block;font-weight:400;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--soft);font-weight:600;vertical-align:bottom}
+tr.on{background:#e9f0f9}
+td label{display:flex;gap:8px;align-items:center;margin:0}
+.note{white-space:normal;font-size:13px;line-height:1.35;color:var(--warn);max-width:170px;padding-left:22px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-size:12px;fill:var(--soft)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);min-height:20px}
+.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:7px 10px;border-radius:5px;white-space:pre-line;z-index:5}
+.tag{font-size:13px;color:var(--soft);white-space:normal;text-align:left;min-width:220px}
+.tag b{color:var(--warn)}
+.ask{background:var(--wash);border-radius:8px;padding:22px}
+.ask form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;max-width:620px}
+.ask .wide{grid-column:1/-1}.check{display:flex;gap:8px;font-weight:400;align-items:flex-start}.check input{margin-top:5px}
+footer{border-top:1px solid var(--line);padding-top:18px;padding-bottom:36px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}form.house{position:static}.charts{grid-template-columns:1fr}}
+@media(max-width:520px){.facts,.ask form{grid-template-columns:1fr}h1,.answer h2{font-size:25px}header,main,footer{padding-left:16px;padding-right:16px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="banner" id="banner" hidden>Demo mode: the model was trained on made-up sample data. Do not use these figures for a decision.</div>
+<header>
+  <h1>Is rooftop solar worth it for your home?</h1>
+  <p class="soft">Enter figures from your electricity bill. You get a range, the source of every cost, and a plain no when solar does not pay.</p>
+</header>
+<main>
+<form class="house" id="house">
+  <div class="field"><label for="location">Nearest city</label><select id="location" required></select></div>
+  <div class="field"><label for="category">Connection type</label><select id="category"></select></div>
+  <div class="field"><label for="load">Sanctioned load (kW)<span>Printed on your bill</span></label><input id="load" type="number" min="0.5" max="100" step="0.1" value="3" required></div>
+  <fieldset><legend>I will enter</legend><div class="choice">
+    <label><input type="radio" name="basis" value="units" checked>Units (kWh)</label>
+    <label><input type="radio" name="basis" value="rupees">Rupees</label></div></fieldset>
+  <div class="two field">
+    <div><label for="summer">April to June<span>One month's bill</span></label><input id="summer" type="number" min="1" step="any" value="350" required></div>
+    <div><label for="other">Other months<span>One month's bill</span></label><input id="other" type="number" min="1" step="any" value="250" required></div>
+  </div>
+  <div class="field"><label for="daytime">Who is home in the daytime?</label><select id="daytime"><option value="away">Mostly nobody</option><option value="mixed" selected>Sometimes someone</option><option value="home">Usually someone</option></select></div>
+  <details><summary>Add roof space or a vendor quote</summary>
+    <div class="field"><label for="roof">Shade-free roof (sq m)</label><input id="roof" type="number" min="1" step="any"></div>
+    <div class="two field"><div><label for="quote">Quote (₹)</label><input id="quote" type="number" min="1" step="any"></div>
+    <div><label for="quote_kw">For size (kW)</label><input id="quote_kw" type="number" min="0.5" step="0.1"></div></div>
+  </details>
+  <button>Compare sizes</button>
+  <p class="error" id="error" role="alert" hidden></p>
+</form>
+
+<div id="results" aria-live="polite">
+  <p class="soft" id="waiting">Your comparison will appear here.</p>
+  <div id="out" hidden>
+    <section class="answer"><h2 id="headline"></h2><p id="reason"></p><dl class="facts" id="facts"></dl></section>
+    <section><h2>Compare sizes</h2>
+      <p class="soft small">Each range runs from a poor case (low generation, high price) to a good case. Pick a size to see its months and costs.</p>
+      <div class="scroll"><table><thead><tr><th>Size</th><th>Generation<br>kWh a year</th><th>Export<br>kWh a year</th><th>Bill saving<br>₹ a year</th><th>You pay<br>after subsidy</th><th>Payback<br>years</th></tr></thead><tbody id="sizes"></tbody></table></div>
+    </section>
+    <section><h2 id="monthsTitle"></h2>
+      <div class="charts">
+        <div><h3>Generation</h3><div class="legend">Bar shows the likely figure. Line shows the range.</div><div id="chartGen"></div></div>
+        <div><h3>Grid import and export</h3><div class="legend"><span><i class="key" style="background:var(--blue)"></i>Import</span><span><i class="key" style="background:var(--orange)"></i>Export</span></div><div id="chartGrid"></div></div>
+      </div>
+      <p class="small soft" id="balance"></p>
+      <details><summary>Show months as a table</summary><div class="scroll"><table><thead><tr><th>Month</th><th>Generation</th><th>Import</th><th>Export</th><th>Your use</th><th>Units billed</th></tr></thead><tbody id="monthRows"></tbody></table></div></details>
+    </section>
+    <section><h2 id="costTitle"></h2><div class="scroll"><table><tbody id="costs"></tbody></table></div></section>
+    <section class="ask"><h2>Next step</h2>
+      <p>Applications go through the national portal. If you want help first, leave your number and the DISCOM solar desk can call you.</p>
+      <p><a class="button" id="apply" target="_blank" rel="noopener">Apply on the PM Surya Ghar portal</a></p>
+      <form id="enquiry">
+        <div><label for="name">Name</label><input id="name" autocomplete="name" minlength="2" maxlength="80" required></div>
+        <div><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" title="10-digit Indian mobile number" required></div>
+        <label class="check wide"><input type="checkbox" id="consent" required>I agree that the solar desk may store my name, number, city and chosen size to contact me about this enquiry.</label>
+        <div class="wide"><button>Ask for a call</button> <span id="sent" role="status"></span></div>
+      </form>
+    </section>
+  </div>
+  <section><h2>How far to trust this</h2><div id="trust"></div></section>
+</div>
+</main>
+<footer>Built by Code Rushers, Pillai College of Engineering, for the Odisha Energy Innovation Hackathon 2027. An estimate, not an offer or an approval. You decide, and DISCOM officers approve connections. <a href="/desk">Solar desk login</a></footer>
+<div id="tip" hidden></div>
+<script>
+const $=id=>document.getElementById(id), MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const n=v=>Math.round(v).toLocaleString('en-IN'), rs=v=>(v<0?'−₹':'₹')+n(Math.abs(v)), r100=v=>Math.round(v/100)*100;
+const span=(a,b,f=n)=>f(a)===f(b)?f(a):f(a)+' to '+f(b);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let info,res,picked,started=null;
+
+const ready=fetch('/api/info').then(r=>r.json()).then(d=>{info=d;
+  $('location').innerHTML=d.cities.map(c=>`<option>${c}</option>`).join('');
+  $('category').innerHTML=Object.entries(d.rules.tariff.categories).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+  $('apply').href=d.rules.apply_url; $('banner').hidden=!d.metrics.synthetic; trust();});
+
+$('house').addEventListener('focusin',()=>{started??=performance.now()});
+$('house').addEventListener('submit',async ev=>{ev.preventDefault();await ready;
+  const num=id=>$(id).value?+$(id).value:null, fail=m=>{$('error').textContent=m;$('error').hidden=false};
+  $('error').hidden=true;
+  if(!num('quote')!==!num('quote_kw'))return fail('Enter both the quote and the size it is for.');
+  const body={location:$('location').value,category:$('category').value,load_kw:num('load'),basis:document.querySelector('[name=basis]:checked').value,
+    summer:num('summer'),other:num('other'),daytime:$('daytime').value,roof_sqm:num('roof'),quote:num('quote'),quote_kw:num('quote_kw')};
+  let r;try{r=await fetch('/api/calculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
+  catch{return fail('Cannot reach the server. Check that it is running, then try again.')}
+  const d=await r.json();
+  if(!r.ok)return fail(typeof d.detail==='string'?d.detail:'Check these fields: '+d.detail.map(e=>e.loc.at(-1).replace('_',' ')).join(', ')+'.');
+  res={...d,body,took:started?(performance.now()-started)/1000:null};
+  $('waiting').hidden=true;$('out').hidden=false;$('sent').textContent='';
+  headline();pick(d.recommended_kw??1);
+  if(innerWidth<=900)$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+
+const years=o=>{const f=v=>v==null?null:v<.1?'0':v.toFixed(1),a=f(o.high.payback_years),b=f(o.low.payback_years);
+  return a==null?'Not in 25 years':b==null?a+' to never':a===b?a:a+' to '+b};
+function headline(){const k=res.recommended_kw,o=res.options.find(x=>x.kw===k);
+  if(!o){$('headline').textContent='Solar is not clearly worth it here';
+    $('reason').textContent='In the poor case, no size that fits your load and roof earns back its cost in 25 years. Low use, a low tariff or a high quote can cause this.';$('facts').innerHTML='';return}
+  $('headline').textContent=`A ${k} kW system suits this connection`;
+  $('reason').textContent=`Among sizes within your load${res.body.roof_sqm?' and roof':''}, it leaves you best off over 25 years even in the poor case.`+(res.took?` You got this answer in ${Math.max(1,Math.round(res.took))} seconds.`:'');
+  $('facts').innerHTML=[['Bill saving a year',span(r100(o.low.saving),r100(o.high.saving),rs),`from ${rs(o.bill_before)} now`],
+    ['You pay after subsidy',span(r100(o.high.net_cost),r100(o.low.net_cost),rs),'one time'],['Payback',years(o)+' years','loan interest not included']]
+    .map(([a,b,c])=>`<div><dt>${a}</dt><dd>${b.replace('years years','years')}<small>${c}</small></dd></div>`).join('')}
+
+function pick(kw){picked=res.options.find(o=>o.kw===kw);
+  $('sizes').innerHTML=res.options.map(o=>{const why=[!o.within_load&&'Above sanctioned load',!o.fits_roof&&'Too big for this roof',o.mid.unused_credit>50&&`${n(o.mid.unused_credit)} kWh credit lapses`,o.kw>5&&'Few such homes in our data'].filter(Boolean);
+    return `<tr class="${o.kw===kw?'on':''}"><td><label><input type="radio" name="kw" value="${o.kw}" ${o.kw===kw?'checked':''}>${o.kw} kW${o.kw===res.recommended_kw?' (best fit)':''}</label>${why.length?`<div class="note">${why.join('. ')}</div>`:''}</td>
+    <td>${span(o.low.generation,o.high.generation)}</td><td>${span(o.low.export,o.high.export)}</td><td>${span(o.low.saving,o.high.saving)}</td><td>${span(o.high.net_cost,o.low.net_cost,rs)}</td><td>${years(o)}</td></tr>`}).join('');
+  $('sizes').querySelectorAll('input').forEach(i=>i.onchange=()=>{pick(+i.value);$('sizes').querySelector('input:checked').focus({preventScroll:true})});
+  const m=picked.mid.months,names=res.months.map(x=>MON[x]);
+  $('monthsTitle').textContent=`Month by month at ${kw} kW`;
+  chart($('chartGen'),names,[{name:'Generation',color:'var(--orange)',v:m.map(r=>r.generation)}],picked.low.months.map((r,i)=>[r.generation,picked.high.months[i].generation]));
+  chart($('chartGrid'),names,[{name:'Import',color:'var(--blue)',v:m.map(r=>r.import)},{name:'Export',color:'var(--orange)',v:m.map(r=>r.export)}]);
+  const t=picked.mid;$('balance').textContent=`Check: generation ${n(t.generation)} + import ${n(t.import)} − export ${n(t.export)} = ${n(t.generation+t.import-t.export)} kWh, your yearly use of ${n(res.yearly_use)} kWh.`;
+  $('monthRows').innerHTML=m.map((r,i)=>`<tr><td>${names[i]}</td>${['generation','import','export','consumption','billed'].map(k=>`<td>${n(r[k])}</td>`).join('')}</tr>`).join('');
+  costs(kw)}
+
+function chart(box,names,series,range){const W=460,H=230,L=38,B=24,T=8,max=Math.max(1,...series.flatMap(s=>s.v),...(range||[]).map(r=>r[1]));
+  const step=[1,2,5].flatMap(x=>[1,10,100,1000,10000].map(p=>x*p)).sort((a,b)=>a-b).find(s=>max/s<=4)||50000,top=Math.ceil(max/step)*step;
+  const y=v=>T+(H-T-B)*(1-v/top),slot=(W-L)/names.length,bw=Math.min(18,(slot-8)/series.length);let s='';
+  for(let v=0;v<=top;v+=step)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#d8dce6"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${n(v)}</text>`;
+  names.forEach((nm,i)=>{const cx=L+slot*(i+.5);s+=`<text x="${cx}" y="${H-6}" text-anchor="middle">${nm}</text>`;
+    series.forEach((q,j)=>{const x=cx+(j-series.length/2)*(bw+2)+1,h=y(0)-y(q.v[i]),r=Math.min(3,h);if(h>.3)s+=`<path d="M${x} ${y(0)}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z" fill="${q.color}"/>`});
+    if(range)s+=`<path d="M${cx} ${y(range[i][0])}V${y(range[i][1])}M${cx-4} ${y(range[i][0])}h8M${cx-4} ${y(range[i][1])}h8" stroke="#1d2547" stroke-width="1.5"/>`;
+    s+=`<rect data-i="${i}" x="${L+slot*i}" y="${T}" width="${slot}" height="${H-T}" fill="transparent"/>`});
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${series.map(q=>q.name).join(' and ')} in kWh by month. The table below has the values.">${s}</svg>`;
+  box.onpointermove=e=>{const i=e.target.dataset?.i;if(i==null)return $('tip').hidden=true;
+    $('tip').textContent=names[i]+'\n'+series.map(q=>`${q.name}: ${n(q.v[i])} kWh`).join('\n')+(range?`\nRange: ${span(...range[i])} kWh`:'');
+    $('tip').hidden=false;$('tip').style.left=Math.min(e.clientX+14,innerWidth-180)+'px';$('tip').style.top=e.clientY+14+'px'};
+  box.onpointerleave=()=>$('tip').hidden=true}
+
+const src=x=>`${{official:'',needs_check:'<b>Confirm before relying on this.</b> ',market_guide:'<b>Market guide.</b> ',team_assumption:'<b>Our assumption.</b> '}[x.status]}${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.source)}</a>`:esc(x.source)}`;
+function costs(kw){const R=info.rules,o=picked,row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td class="tag">${c}</td></tr>`;
+  $('costTitle').textContent=`Where the ${kw} kW costs come from`;
+  $('costs').innerHTML=row('System price',span(o.high.cost,o.low.cost,rs),res.body.quote?'Your vendor quote, scaled to this size':src(R.cost))
+   +o.mid.subsidy.map(s=>row(s.name,'−'+rs(s.amount),src(R.subsidy.find(x=>x.name===s.name)))).join('')
+   +(o.mid.subsidy.length?'':row('Subsidy','₹0','These schemes cover homes only'))
+   +row('<b>You pay</b>','<b>'+span(o.high.net_cost,o.low.net_cost,rs)+'</b>','')
+   +row('Yearly bill now',rs(o.bill_before),src(R.tariff)+'. '+esc(R.tariff.note))
+   +row('Yearly bill with solar',span(o.high.bill_after,o.low.bill_after,rs),src(R.net_metering)+'. '+esc(R.net_metering.note))
+   +row('Yearly upkeep',rs(R.assumptions.om_per_kw_year*kw),src(R.assumptions)+'. '+esc(R.assumptions.note))
+   +row('Rules last checked',esc(R.last_checked),'Kept in one editable file, rules.json')}
+
+function trust(){const m=info.metrics,p=m.planner;
+  $('trust').innerHTML=`<p>Sunlight comes from 19 years of PVGIS records for each city. We then correct it using ${n(p.training_bills)} bills from ${n(p.training_homes)} ${m.synthetic?'made-up':'real solar'} homes, which made about ${Math.round(100*p.median_performance_vs_pvgis)}% of the PVGIS figure.</p>
+  <p>On homes the model had never seen, monthly generation was off by ${p.model_mae} kWh on average. A simple average was off by ${p.baseline_mae} kWh${p.improvement_pct<5?', so size and load alone do not sharpen the estimate much. That is why we show a range':''}. The range held the true figure on ${p.range_coverage_pct}% of bills.</p>
+  <p>Limits: the bills cover central Odisha homes that already have solar, and full solar bills exist only for ${p.months_seen.map(x=>MON[x]).join(', ')}. Other months and other regions rest on PVGIS alone. We hold no data on your roof's shade or angle.</p>`}
+
+$('enquiry').addEventListener('submit',async ev=>{ev.preventDefault();$('sent').textContent='Sending';
+  try{const r=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('name').value,phone:$('phone').value,location:res.body.location,category:res.body.category,kw:picked.kw,yearly_kwh:picked.mid.generation,consent:$('consent').checked})});
+    if(!r.ok)throw 0;$('sent').textContent=`Saved. Your enquiry number is ${(await r.json()).id}.`;ev.target.reset()}
+  catch{$('sent').textContent='Not saved. Check your name and number, then try again.'}});
+</script>
+</body>
+</html>

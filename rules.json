@@ -1,0 +1,70 @@
+{
+  "last_checked": "2026-12-21",
+  "tariff": {
+    "effective_from": "2026-04-01",
+    "status": "official",
+    "source": "OERC Retail Supply Tariff Notification FY 2026-27, dated 24.03.2026",
+    "url": "https://orierc.org/CuteSoft_Client/writereaddata/upload/DISCOMs_Tariff_Notification_FY_2026-27.PDF",
+    "note": "Electricity duty and meter rent are left out because the current duty rate could not be verified. The bill assumes on-time digital payment.",
+    "on_time_rebate_per_unit": 0.10,
+    "digital_rebate_pct": 4,
+    "categories": {
+      "domestic": {
+        "label": "Home",
+        "slabs": [[50, 2.90], [200, 4.70], [400, 5.70], [null, 6.10]],
+        "fixed_first_kw": 20,
+        "fixed_additional_kw": 20
+      },
+      "general_purpose": {
+        "label": "Shop or office (below 110 kVA)",
+        "slabs": [[100, 5.90], [300, 7.00], [null, 7.60]],
+        "fixed_first_kw": 30,
+        "fixed_additional_kw": 30
+      }
+    }
+  },
+  "net_metering": {
+    "status": "needs_check",
+    "source": "OERC Net Metering Order 19.08.2016, as amended to 27.11.2025",
+    "url": "https://www.orierc.org/CuteSoft_Client/writereaddata/upload/Order%20on%20Net%20Metering_Amended%20upto%2027112025.pdf",
+    "offset_cap_share_of_consumption": 0.90,
+    "note": "Export credit carries forward within April to March, then lapses. Solar can offset at most 90% of yearly use. The 90% clause was read from published summaries of the 2016 order, not its full text. A 2026 draft regulation may replace it."
+  },
+  "subsidy": [
+    {
+      "name": "Central: PM Surya Ghar",
+      "per_kw_steps": [[2, 30000], [3, 18000]],
+      "status": "official",
+      "applies_to": ["domestic"],
+      "source": "PM Surya Ghar guidelines and Cabinet release (PIB). Scheme runs to 31.03.2027",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc202487368301.pdf"
+    },
+    {
+      "name": "Odisha state top-up",
+      "per_kw_steps": [[2, 25000], [3, 10000]],
+      "status": "needs_check",
+      "applies_to": ["domestic"],
+      "source": "Rs 25,000 for 1 kW: Odisha I&PR note, 08.07.2026. Rs 50,000 (2 kW) and Rs 60,000 (3 kW and above): Tata Power release, 18.06.2025",
+      "url": "https://inpr.odisha.gov.in/sites/default/files/2026-07/News-Energy_08072026EEEE.pdf"
+    }
+  ],
+  "cost": {
+    "status": "market_guide",
+    "low_per_kw": 53300,
+    "mid_per_kw": 63300,
+    "high_per_kw": 73300,
+    "source": "Installer guide for Bhubaneswar: Rs 1.6 to 2.2 lakh for 3 kW before subsidy (Mierae Solar, 2026). Not an official price",
+    "url": "https://blog.mierae.com/rooftop-solar-installation-in-bhubaneswar-cost-and-subsidy/"
+  },
+  "assumptions": {
+    "status": "team_assumption",
+    "source": "Code Rushers planning assumptions",
+    "om_per_kw_year": 500,
+    "degradation_pct_year": 0.7,
+    "life_years": 25,
+    "roof_sqm_per_kw": 10,
+    "max_kw": 10,
+    "note": "Tariffs are held flat for all 25 years. Loan interest and inverter replacement are not included."
+  },
+  "apply_url": "https://pmsuryaghar.gov.in"
+}

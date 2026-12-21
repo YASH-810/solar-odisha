@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar desk</title>
+<style>
+body{margin:0 auto;max-width:1100px;padding:28px 24px;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:#1d2547}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px}p{margin:0;color:#59617c}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #d8dce6;white-space:nowrap}th{font-size:13px;color:#59617c}
+.r{text-align:right}select,button{font:inherit;padding:5px 9px;border:1px solid #9aa2b8;border-radius:5px;background:#fff;color:#1f5fa8;cursor:pointer}
+:focus-visible{outline:3px solid #f0a24a;outline-offset:2px}a{color:#1f5fa8}
+</style>
+</head>
+<body>
+<h1>Solar desk</h1><p>Enquiries from consumers who agreed to be contacted. <a href="/">Open the calculator</a></p>
+<h2>Requested capacity by area</h2><p>Open enquiries only. Use it to see where net-meter and transformer checks will be needed.</p>
+<div class="scroll"><table><thead><tr><th>Area</th><th class="r">Enquiries</th><th class="r">Requested kW</th><th class="r">Expected MWh a year</th></tr></thead><tbody id="areas"></tbody></table></div>
+<h2>Enquiries</h2>
+<div class="scroll"><table><thead><tr><th>No.</th><th>Received (UTC)</th><th>Name</th><th>Phone</th><th>Area</th><th class="r">kW</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="msg" role="status"></p>
+<script>
+const $=id=>document.getElementById(id),STATUS=['new','contacted','applied','closed'];
+const cell=(tr,v,c)=>{const td=tr.insertCell();if(v instanceof Node)td.append(v);else td.textContent=v;if(c)td.className=c};
+async function load(){const r=await fetch('/api/desk');if(!r.ok){$('msg').textContent='Could not load enquiries. Reload the page.';return}
+  const d=await r.json();$('areas').replaceChildren();$('rows').replaceChildren();
+  $('msg').textContent=d.enquiries.length?'':'No enquiries yet. They appear here when a consumer asks for a call.';
+  for(const a of d.areas){const t=$('areas').insertRow();cell(t,a.location);cell(t,a.enquiries,'r');cell(t,a.kw,'r');cell(t,a.mwh.toFixed(1),'r')}
+  for(const e of d.enquiries){const t=$('rows').insertRow(),b=document.createElement('button'),s=document.createElement('select');
+    b.textContent=e.phone+' Show';b.onclick=async()=>{const p=await fetch(`/api/desk/${e.id}/phone`);if(p.ok)b.replaceWith((await p.json()).phone)};
+    s.ariaLabel='Status of enquiry '+e.id;for(const x of STATUS)s.add(new Option(x,x,false,x===e.status));
+    s.onchange=async()=>{const p=await fetch('/api/desk/'+e.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:s.value})});if(!p.ok)$('msg').textContent='Status not saved. Try again.';else load()};
+    cell(t,e.id);cell(t,e.created);cell(t,e.name);cell(t,b);cell(t,e.location);cell(t,e.kw,'r');cell(t,s)}}
+load();
+</script>
+</body>
+</html>

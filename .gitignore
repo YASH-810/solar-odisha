@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/private/
+data/sample/
+model.joblib
+*.parquet
+*.csv
+*.db
+*.pptx

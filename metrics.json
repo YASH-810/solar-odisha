@@ -1,0 +1,70 @@
+{
+  "synthetic": false,
+  "trained_on": "2026-12-21",
+  "target_improvement_pct": 15,
+  "scored_on": "official validation split, 166 households never used in training",
+  "households": {
+    "train": 770,
+    "val": 166,
+    "test": 164
+  },
+  "generation": {
+    "all_bills_vs_deck_baseline": {
+      "bills": 1800,
+      "baseline_mae": 48.99,
+      "model_mae": 11.72,
+      "improvement_pct": 76.1
+    },
+    "all_bills_vs_switch_on_baseline": {
+      "bills": 1800,
+      "baseline_mae": 36.07,
+      "model_mae": 11.72,
+      "improvement_pct": 67.5
+    },
+    "solar_running_vs_switch_on_baseline": {
+      "bills": 677,
+      "baseline_mae": 95.9,
+      "model_mae": 29.78,
+      "improvement_pct": 68.9
+    },
+    "train_cv_mae": 8.29
+  },
+  "consumption": {
+    "energy_balance_vs_deck_baseline": {
+      "bills": 1800,
+      "baseline_mae": 48.99,
+      "model_mae": 11.72,
+      "improvement_pct": 76.1
+    },
+    "utility_field_mae": {
+      "energy_balance": 60.77,
+      "net_units": 1.67
+    }
+  },
+  "planner": {
+    "bills": 290,
+    "baseline_mae": 29.36,
+    "model_mae": 29.98,
+    "improvement_pct": -2.1,
+    "training_bills": 1238,
+    "training_homes": 406,
+    "months_seen": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "range_coverage_pct": 84.5,
+    "median_performance_vs_pvgis": 0.838
+  },
+  "data_findings": {
+    "bills_with_zero_generation_pct": 70.2,
+    "generating_bills_without_capacity_pct": 35.3,
+    "generating_bills_where_gross_equals_net_pct": 90.2
+  },
+  "day_share": [
+    0.116,
+    0.254,
+    0.362
+  ]
+}
